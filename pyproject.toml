@@ -52,3 +52,9 @@ where = ["src"]
 filterwarnings = [
     "ignore:.*__array__ implementation doesn't accept a copy keyword.*:DeprecationWarning:diffusers.*",
 ]
+
+# Rebuild the editable install only when these files change. uv's default also tracks the inode of src/, which
+# changes when the tree is copied (e.g. between a Docker image build and a running container on overlayfs); uv then
+# tries to rebuild campd, which fails offline and leaves it uninstalled. Source edits still take effect (editable).
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "setup.py" }, { file = "setup.cfg" }]
